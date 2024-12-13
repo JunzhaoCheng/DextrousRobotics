@@ -1,0 +1,162 @@
+﻿<?xml version="1.0" ?>
+<robot name="visp" xmlns:xacro="http://ros.org/wiki/xacro">
+<xacro:include filename="$(find ur_description)/urdf/ur10.xacro"/>
+<xacro:include filename="$(find mir_description)/urdf/mir.urdf.xacro" />
+<xacro:include filename="$(find dora)/urdf/common_properties.urdf.xacro" />
+<xacro:include filename="$(find rg2_description)/urdf/rg2_fixed.urdf.xacro" />
+
+<!-- <xacro:include filename="$(find realsense2_description)/urdf/_d435.urdf.xacro"/> -->
+
+<xacro:include filename="$(find realsense2_description)/urdf/test_d435_camera.urdf.xacro"/>
+    <!-- ################################################# -->
+    <!-- ###################  Control Box ################ -->
+  <!-- THIS IS WHERE THE CONNECTION HAPPENS -->
+
+<xacro:property name="controlbox_mass" value="5.0" />
+<xacro:property name="controlbox_x_length" value="0.75" />
+<xacro:property name="controlbox_y_length" value="0.535" />
+<xacro:property name="controlbox_z_length" value="0.53" />
+<xacro:arg name="virtual_joints" default="true"/>
+<!-- <xacro:arg name="use_nominal_extrinsics" default="true"/>
+<xacro:arg name="add_plug" default="true"/>
+<xacro:arg name="use_mesh" default="true"/> -->
+
+
+
+
+<xacro:if value="$(arg virtual_joints)">
+    <link name="virtual1">
+  </link>
+
+    <joint name="MiR_revolute_joint" type="continuous">
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <parent link="surface"/>
+      <child link="virtual1"/>
+      <axis xyz="0 0 1"/>
+      <limit effort="87"  velocity="10.0"/>
+    </joint>
+    <joint name="MiR_prismatic_joint" type="prismatic">
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <parent link="virtual1"/>
+      <child link="controlbox"/>
+      <axis xyz="1 0 0"/>
+      <limit effort="87"  velocity="4.0" lower="-99999" upper="999999"/>
+    </joint>
+    </xacro:if>
+
+<xacro:unless value="$(arg virtual_joints)">
+
+    <link name="virtual1">
+  </link>
+
+    <joint name="MiR_revolute_joint" type="fixed">
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <parent link="surface"/>
+      <child link="virtual1"/>
+      <axis xyz="0 0 1"/>
+      <!-- <limit effort="87"  velocity="10.0"/> -->
+    </joint>
+    <joint name="MiR_prismatic_joint" type="fixed">
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <parent link="virtual1"/>
+      <child link="controlbox"/>
+      <axis xyz="1 0 0"/>
+      <!-- <limit effort="87"  velocity="4.0" lower="-99999" upper="999999"/> -->
+    </joint>
+
+    <!-- <joint name="mir_box_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="surface" />  
+    <child link="controlbox" /> -->
+  <!-- </joint> -->
+</xacro:unless>
+
+
+
+    <!-- <joint name="mir_box_joint" type="fixed">
+    <origin xyz="0.038 0 0.352" rpy="0 0 0" />
+    <parent link="base_link" />  
+    <child link="controlbox" />
+  </joint> -->
+
+
+
+<link name="controlbox">
+  <xacro:box_inertial mass="${controlbox_mass}" x="${controlbox_x_length}" y="${controlbox_y_length}" z="${controlbox_z_length}">
+    <origin xyz="0 0 0.265" rpy="0 0 0" />
+  </xacro:box_inertial>
+	<visual>
+		<origin xyz="0 0 0.265" rpy="0 0 0"/>
+		<geometry>
+			<box size="0.75 0.535 0.53"/>
+		</geometry>
+		<material name="White">
+			<color rgba="1 1 1 1"/>
+		</material>
+	</visual>
+	<collision>
+		<origin xyz="0 0 0.265" rpy="0 0 0"/>
+		<geometry>
+			<box size="0.75 0.535 0.53"/>
+		</geometry>			
+	</collision>
+</link>
+
+
+
+<link name="controlbox_top">
+</link>
+
+  <joint name="box_joint" type="fixed">
+    <origin xyz="0 0 0.176" rpy="0 0 0" />
+    <parent link="controlbox" />
+    <child link="controlbox_top" />
+  </joint>
+
+  <joint name="mir_box_top_joint" type="fixed">
+    <origin xyz="-0.175 -0.12 0.359" rpy="0 0 3.14" />
+    <parent link="controlbox_top" />  
+    <child link="base_link_ur10" />
+  </joint>
+
+
+  <!-- <joint name="end_effector_camera_joint" type="fixed">
+    <origin xyz="0.0002096891403 -0.06545853615 0.00138258934" rpy="1.57 -1.57 0" />
+    <parent link="tool0" />  
+    <child link="base_link_camera" />
+  </joint> -->
+
+    <joint name="end_effector_camera_joint" type="fixed">
+    <origin xyz="0 -0.05 0.1164" rpy="1.57 -1.57 0" />
+    <parent link="tool0" />  
+    <child link="base_link_camera" />
+  </joint>
+
+      <joint name="end_effector_gripper_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="1.57 -1.57 0 " />
+    <parent link="tool0" />  
+    <child link="rg2_base_link" />
+  </joint>
+
+  <link name="grasp_center">
+</link>
+
+  <joint name="grasp_joint" type="fixed">
+    <origin xyz="0.184 0 0" rpy="0 0 0" />
+    <parent link="rg2_base_link" />
+    <child link="grasp_center" />
+  </joint>
+
+  
+
+    <!-- ################################################# -->
+    <!-- ###################  Control Box ################ -->
+
+
+    <!-- #################### Barret Hand ################### -->
+    <!-- #################################################### -->
+
+        <!-- #################### URDF ################### -->
+        
+
+</robot>

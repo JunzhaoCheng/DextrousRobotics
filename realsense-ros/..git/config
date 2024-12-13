@@ -1,0 +1,11 @@
+[core]
+	repositoryformatversion = 0
+	filemode = true
+	bare = false
+	logallrefupdates = true
+[remote "origin"]
+	url = https://github.com/rajath00/realsense-ros.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
+[branch "ros1-legacy"]
+	remote = origin
+	merge = refs/heads/ros1-legacy

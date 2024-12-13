@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+
+<launch>
+
+  <arg name="sim" default="false" />
+<arg name="debug" default="false" />
+
+
+  <include file="$(find dt_dora_moveit_config)/launch/move_group.launch">
+    <arg name="debug" default="$(arg debug)" />
+    <arg name="fake_execution" value="$(arg sim)" />
+  </include>
+
+  <node name="manipulator_interface_node" pkg="dora" type="manipulator_interface_node.py" output="screen" />
+
+</launch>

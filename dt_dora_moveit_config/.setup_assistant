@@ -1,0 +1,11 @@
+moveit_setup_assistant_config:
+  URDF:
+    package: dora
+    relative_path: urdf/visp.xacro.gripper.urdf
+    xacro_args: ""
+  SRDF:
+    relative_path: config/visp.srdf
+  CONFIG:
+    author_name: rajath
+    author_email: rajath@email.com
+    generated_timestamp: 1704732294

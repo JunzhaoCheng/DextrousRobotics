@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+
+<launch>
+
+  <arg name="using_virtual_joints" default="true" />
+  <param name="robot_type" value="real"/> 
+  <param name="robot_description" command="$(find xacro)/xacro  --inorder $(find dora)/urdf/visp.xacro virtual_joints:=$(arg using_virtual_joints)"/>
+
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher"/>
+  <!-- <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher" /> -->
+
+    <include file="$(find realsense2_camera)/launch/rs_d435_camera_without_model.launch"/>
+
+    <include file="$(find mir_driver)/launch/mir.launch"/>
+
+  <node pkg="rviz" type="rviz" name="rviz" args="-d $(find dora)/config/visp_real.rviz"/>
+
+    <!-- <include file="$(find ur_calibration)/launch/calibration_correction.launch">
+      <arg name="robot_ip" value="192.168.0.100" />
+      <arg name="target_filename" value="${HOME}/my_robot_calibration.yaml" />
+    </include> -->
+
+    <include file="$(find ur_robot_driver)/launch/ur10_bringup.launch">
+      <arg name="robot_ip" value="192.168.1.100" />
+     </include>
+    
+  <include file="$(find rg2_description)/launch/bringup_gripper.launch"/>
+
+</launch>

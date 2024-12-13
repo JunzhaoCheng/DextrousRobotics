@@ -1,0 +1,26 @@
+<launch>
+
+
+  <param name="/use_sim_time" value="true"/>
+    
+  <arg name="local_planner" default="dwb" doc="Local planner can be either dwa, base, teb or pose"/>
+  <!-- Load the map server to provide the static map -->
+  <node name="static_map_server" pkg="map_server" type="map_server" args="$(find my_move_base)/maps/mazing.yaml" ns="/" output="screen"/>
+ <param name="/use_sim_time" value="true"/>
+
+  <!-- Launch move_base with specified parameters -->
+  <node pkg="move_base" type="move_base" name="move_base" output="screen">
+    <rosparam file="$(find my_move_base)/config/move_base_params.yaml" command="load"/>
+    <remap from="odom" to="odom"/>
+    <remap from="tf" to="tf"/>
+    <remap from="move_base_simple/goal" to="move_base_simple/goal"/>
+    <rosparam file="$(find my_move_base)/config/costmap_common_params.yaml" command="load" ns="global_costmap" /> 
+    <rosparam file="$(find my_move_base)/config/$(arg local_planner)_local_planner_params.yaml" command="load" />
+    <rosparam file="$(find my_move_base)/config/costmap_common_params.yaml" command="load" ns="local_costmap" />
+    <rosparam file="$(find my_move_base)/config/local_costmap_params.yaml" command="load" />
+    <rosparam file="$(find my_move_base)/config/global_costmap_params.yaml" command="load" /> 
+    <rosparam file="$(find my_move_base)/config/base_local_planner_params.yaml" command="load" />
+  </node>
+
+</launch>
+
