@@ -8,7 +8,7 @@ roscore
 #### 2. Open up the scene in CoppeliaSim and run the simulation
 Terminal 2: (inside the CoppeliaSim install directory)
 ```
-./coppeliaSim.sh ~/catkin_ws/src/dora/scenes/VS_scene_maze_w_door.ttt
+./coppeliaSim.sh ~/catkin_ws/src/dora/scenes/VS_scene_workshop.ttt
 ```
 #### 3. Localization
 Terminal 3:
