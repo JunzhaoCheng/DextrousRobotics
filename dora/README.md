@@ -98,19 +98,6 @@ roslaunch dora simulation_moveit.launch
 3. At the same time, control the base using keyboard.
    https://wiki.ros.org/stdr_simulator/Tutorials/Teleop%20with%20teleop_twist_keyboard
 
-#### Terminal 4:
-
-For moving mobile base
-
-```bash
-roslaunch dora teleop_sim.launch
-```
-
-For testing manipulator interface
-
-```bash
-python test_manipulator_interface.py
-```
 
 ### Real Robot Connection:
 
