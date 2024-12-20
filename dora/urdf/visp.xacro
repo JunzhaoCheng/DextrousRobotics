@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" ?>
+<?xml version="1.0" ?>
 <robot name="visp" xmlns:xacro="http://ros.org/wiki/xacro">
 <xacro:include filename="$(find ur_description)/urdf/ur10.xacro"/>
 <xacro:include filename="$(find mir_description)/urdf/mir.urdf.xacro" />
@@ -132,7 +132,7 @@
     <child link="base_link_camera" />
   </joint>
 
-      <joint name="end_effector_gripper_joint" type="fixed">
+  <joint name="end_effector_gripper_joint" type="fixed">
     <origin xyz="0 0 0" rpy="1.57 -1.57 0 " />
     <parent link="tool0" />  
     <child link="rg2_base_link" />
@@ -147,7 +147,18 @@
     <child link="grasp_center" />
   </joint>
 
-  
+  <link name="ft_sensor"></link>
+   <joint name="ft_joint" type="fixed">
+    <origin xyz="0.0 0 0" rpy="-1.57 -1.57 0" />
+    <parent link="grasp_center" />
+    <child link="ft_sensor" />
+   </joint>
+
+  <!-- <joint name="ft_joint" type="fixed">
+    <origin xyz="0.0 0 0" rpy="0 0 0" />
+    <parent link="grasp_center" />
+    <child link="ft_sensor" />
+  </joint>   -->
 
     <!-- ################################################# -->
     <!-- ###################  Control Box ################ -->
