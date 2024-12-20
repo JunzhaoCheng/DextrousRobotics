@@ -135,28 +135,8 @@ Firstly, there are quite a few steps to do before you start using the robot.
 13. Go to the program section and start a new empty program. Switch to Structure on the right and choose URCaps, then external control. There should now be a play button on the bottom left to start the program. Don't do that yet. The robot is now set up.
 14. The command to launch and connect to both the robots are provided in the `real.launch` file. The IP address to connect to the robot must be mentioned in the launch file. Launch the launch file `real.launch`.
 
-15. Press the play button in the lower left corner on the UR tablet. Or run control_robot` to start or stop the UR10. (Here: start)
-
-    1. To start - `./control_robot play`
-    2. To stop - `./control_robot stop`
-    3. This uses a command line interface called Plink to send commands to the UR10. It can be installed from the following website: [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html)
-    4. The list of commands that can be used is taken from this article: [dashboard-server-e-series-port-29999](https://www.universal-robots.com/articles/ur/dashboard-server-e-series-port-29999/) with attached document [DashboardServer_e-Series_2022](https://s3-eu-west-1.amazonaws.com/ur-support-site/42728/DashboardServer_e-Series_2022.pdf).
-    5. The keyword "easybot" is the password to get connected to the UR10.
-    6. !!Caution!! While using velocity commands : The UR10 does not stop its movement if the velocity commands stop. Either the program running on the teach pendent should be paused/Stopped or another velocity command with values of `0` must be sent.
-    7. The 2nd term in the `control_robot.sh` i.e `ocrtoc@phri-Inspiron-7577` is your `username`@`hostname`. `hostname` can be checked using the command `hostname` from the terminal. `username` can be checked using the command `whoami` from the terminal.
-
-16. If the base stops due to Proximity alert or if the arm stops due to collision the I/O button 1 gets switched off. It needs to be toggled again to bring the arm to ready condition.
 
 ### Real Robot Experiments
-
-1. Launch file `real.launch`
-2. Run `rosrun dora control_robot.sh` to start or stop the UR10. (Here: start)
-   1. To start - `rosrun dora control_robot.sh play`
-   2. To stop - `rosrun dora control_robot.sh stop`
-3. Run controller. One of these two opetions can be chosen.
-   1. Run `roslaunch dora controller.launch` to stop the default loaded UR10 position controllers and load the desired velocity controller, for velocity control.
-   2. Run `roslaunch dora real_moveit.launch` to use the moveit Motion planning interface to control the UR10 arm.
-4. > :warning: There is an command in the launch file to control the MiR base using Teleop Keyboard. **BE EXTREMELY CAREFUL USING THIS. THE BASE IS FAST. COMMENT THIS FUNCTIONALITY IF ONLY ARM PLANNING IS REQUIRED.** > https://wiki.ros.org/stdr_simulator/Tutorials/Teleop%20with%20teleop_twist_keyboard
 
 Example:
 
@@ -166,22 +146,6 @@ Example:
 roslaunch dora real.launch
 ```
 
-#### Terminal 2:
 
-```bash
-rosrun dora control_robot.sh play
-```
 
-#### Terminal 3:
 
-```bash
-roslaunch dora real_moveit.launch
-```
-
-#### Terminal 4:
-
-For testing manipulator interface
-
-```bash
-python test_manipulator_interface.py
-```
