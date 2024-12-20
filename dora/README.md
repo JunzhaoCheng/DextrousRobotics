@@ -148,4 +148,16 @@ roslaunch dora real.launch
 
 
 
+### modified the file: urdf---visp.xacro    
+To colidation the real robot and RVIZ
+
+-  <link name="ft_sensor"></link>
+   <joint name="ft_joint" type="fixed">
+    <origin xyz="0.0 0 0" rpy="-1.57 -1.57 0" />   #######rotation
+    <parent link="grasp_center" />
+    <child link="ft_sensor" />
+   </joint>
+
+
+
 
