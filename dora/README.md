@@ -82,7 +82,7 @@ roscore
 #### Terminal 2: (inside the CoppeliaSim install directory)
 
 ```bash
-./coppeliaSim.sh ~/catkin_ws/src/dora/scenes/VS_scene_moveit.ttt
+./coppeliaSim.sh ~/catkin_ws/src/SSY226Project6/dora/scenes/VS_scene_moveit.ttt
 ```
 
 Run the simulation.
