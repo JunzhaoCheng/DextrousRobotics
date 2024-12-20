@@ -17,4 +17,7 @@ Terminal 3:
 ```
 roslaunch dora simulation_moveit.launch
 ```
-
+1. Open the motion planning window. (make sure the simulation is running when you open this.)
+2. Plan different configurations in the Planning or Joints Tab and execute them to visualize the same trajectories in the simulation.
+3. At the same time, control the base using keyboard.
+   https://wiki.ros.org/stdr_simulator/Tutorials/Teleop%20with%20teleop_twist_keyboard
