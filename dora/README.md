@@ -14,14 +14,7 @@ cd ~/catkin_ws
 ```bash
 mkdir src
 
-cd src && git clone https://github.com/ChalmersDextrousRobotics/dora.git
-```
-
-4. Go into the repository and run the install file.
-
-```bash
-cd dora
-./checkout.sh
+cd src && git clone https://github.com/ChalmersDextrousRobotics/SSY226Project6.git
 ```
 
 5. Source the underlaying noetic
